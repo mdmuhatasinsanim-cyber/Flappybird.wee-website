@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Thousand Reasons Why</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #fdf6f0;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 210, 210, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 192, 203, 0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 228, 220, 0.2) 0%, transparent 70%);
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #7a3b4e;
+      padding-top: 110px;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(253, 240, 235, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(210, 140, 160, 0.3);
+      padding: 22px 20px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', 'Georgia', serif;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      letter-spacing: 0.22em;
+      color: #9e4a62;
+      text-transform: uppercase;
+    }
+
+    header .subtitle {
+      margin-top: 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #c47a8a;
+      letter-spacing: 0.05em;
+    }
+
+    .petals {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      width: 8px; height: 10px;
+      background: radial-gradient(ellipse, rgba(255,182,193,0.7), rgba(255,150,170,0.3));
+      border-radius: 50% 50% 50% 0 / 50% 50% 0 50%;
+      animation: fall linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .phrase {
+      display: block;
+      text-align: center;
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 300;
+      line-height: 2.2;
+      letter-spacing: 0.04em;
+      color: #7a3b4e;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .phrase.italic { font-style: italic; color: #9e4a62; }
+    .phrase.bold   { font-weight: 400;   color: #b5566e; }
+    .phrase.large  { font-size: clamp(1.15rem, 2.6vw, 1.45rem); }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .divider {
+      display: block;
+      text-align: center;
+      font-size: 1.2rem;
+      color: rgba(180, 100, 130, 0.4);
+      line-height: 3;
+      letter-spacing: 0.5em;
+    }
+
+    .counter-bubble {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 100;
+      background: rgba(158, 74, 98, 0.85);
+      color: #fff5f7;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 10px 16px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(158, 74, 98, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>A Thousand Reasons Why</h1>
+    <p class="subtitle">for Nusrat, with every heartbeat</p>
+  </header>
+
+  <div class="petals" id="petals"></div>
+
+  <main id="content"></main>
+
+  <div class="counter-bubble" id="counter">1 / 1000</div>
+
+  <script>
+    // Generate falling petals
+    const petalsContainer = document.getElementById('petals');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 15) + 's';
+      p.style.transform = 'scale(' + (0.6 + Math.random() * 1.2) + ')';
+      petalsContainer.appendChild(p);
+    }
+
+    // Generate phrases
+    const content = document.getElementById('content');
+    const phrase = "I'm sorry Nusrat and I Love you so much";
+    const total = 1000;
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 1; i <= total; i++) {
+      // Occasional dividers
+      if (i > 1 && i % 100 === 1) {
+        const div = document.createElement('span');
+        div.className = 'divider';
+        div.textContent = '· · · · ·';
+        fragment.appendChild(div);
+      }
+
+      const p = document.createElement('span');
+      p.className = 'phrase';
+
+      // Vary styling every few lines for visual rhythm
+      if (i % 7 === 0)       p.classList.add('italic');
+      else if (i % 13 === 0) p.classList.add('bold', 'large');
+      else if (i % 17 === 0) p.classList.add('bold');
+
+      // Stagger fade-in: batch into groups of 50 so it doesn't lag
+      const delayGroup = Math.floor((i - 1) / 50);
+      p.style.animationDelay = (delayGroup * 0.08) + 's';
+
+      p.textContent = phrase;
+      fragment.appendChild(p);
+    }
+
+    content.appendChild(fragment);
+
+    // Scroll-based counter update
+    const counter = document.getElementById('counter');
+    const phrases = content.querySelectorAll('.phrase');
+
+    const observer = new IntersectionObserver((entries) => {
+      let maxVisible = 0;
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = parseInt(e.target.dataset.idx);
+          if (idx > maxVisible) maxVisible = idx;
+        }
+      });
+      if (maxVisible > 0) counter.textContent = maxVisible + ' / ' + total;
+    }, { threshold: 0.5 });
+
+    phrases.forEach((p, i) => {
+      p.dataset.idx = i + 1;
+      observer.observe(p);
+    });
+  </script>
+</body>
+</html>
